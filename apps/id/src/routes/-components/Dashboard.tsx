@@ -42,6 +42,7 @@ import SendIcon from '~icons/lucide/send-horizontal'
 import LucideShieldCheck from '~icons/lucide/shield-check'
 import LucideTriangleAlert from '~icons/lucide/triangle-alert'
 import WalletIcon from '~icons/lucide/wallet-cards'
+import { DeviceManager } from './DeviceManager'
 import XIcon from '~icons/lucide/x'
 import AccountIcon from '~icons/material-symbols/account-circle-full'
 import NullIcon from '~icons/material-symbols/do-not-disturb-on-outline'
@@ -761,6 +762,26 @@ export function Dashboard() {
             )}
           </tbody>
         </table>
+      </details>
+
+      <div className="h-4" />
+      <hr className="border-gray5" />
+      <div className="h-4" />
+
+      <details
+        className="group pb-1"
+        open={true}
+      >
+        <summary className='relative my-auto cursor-default list-none space-x-1 pr-1 font-semibold text-lg after:absolute after:right-1 after:font-normal after:text-gray10 after:text-sm after:content-["[+]"] group-open:after:content-["[–]"]'>
+          <span>Devices</span>
+        </summary>
+        
+        <div className="mt-3">
+          <DeviceManager 
+            account={account.address} 
+            email={emailData?.email}
+          />
+        </div>
       </details>
 
       <div className="h-8" />
